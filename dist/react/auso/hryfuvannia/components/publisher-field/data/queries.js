@@ -6,7 +6,10 @@ export var getPublishersOptions = function getPublishersOptions(query) {
       return api.getPublishers(query);
     },
     queryKey: ['GetPublishers', query],
-    staleTime: Infinity
+    staleTime: Infinity,
+    retry: function retry(failureCount, error) {
+      return !api.isRateLimitError(error) && failureCount < 3;
+    }
   });
 };
 //# sourceMappingURL=queries.js.map

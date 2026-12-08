@@ -5,6 +5,7 @@ var BASE_REQUEST_HEADERS = {
     Accept: 'application/json'
   }
 };
+var HTTP_TOO_MANY_REQUESTS = 429;
 var ENDPOINTS = {
   getPublishers: function getPublishers(query) {
     return buildLmsUrl("/api/hryfuvannia/v1/publisher-search/?query=".concat(query));
@@ -20,5 +21,9 @@ export var getPublishers = function getPublishers(query) {
       };
     });
   });
+};
+export var isRateLimitError = function isRateLimitError(error) {
+  var _error$response;
+  return (error === null || error === void 0 || (_error$response = error.response) === null || _error$response === void 0 ? void 0 : _error$response.status) === HTTP_TOO_MANY_REQUESTS;
 };
 //# sourceMappingURL=api.js.map

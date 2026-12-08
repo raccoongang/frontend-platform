@@ -24,6 +24,16 @@ var messages = defineMessages({
     id: 'publisherField.message.searching',
     defaultMessage: 'Searching...',
     description: 'Text displayed while searching options'
+  },
+  searchRateLimited: {
+    id: 'publisherField.message.searchRateLimited',
+    defaultMessage: 'Search is temporarily unavailable. Please try again in a minute.',
+    description: 'Text displayed when the publisher search request limit is exceeded'
+  },
+  searchFailed: {
+    id: 'publisherField.message.searchFailed',
+    defaultMessage: 'Search failed. Please try again later.',
+    description: 'Text displayed when the publisher search request fails'
   }
 });
 export default messages;
