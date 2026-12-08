@@ -19,6 +19,7 @@ import debounce from 'lodash.debounce';
 import PropTypes from 'prop-types';
 import { components } from 'react-select';
 import CreatableSelect from 'react-select/creatable';
+import { isRateLimitError } from './data/api';
 import { getPublishersOptions } from './data/queries';
 import messages from './PublisherField.messages';
 var MIN_INPUT_LENGTH = 3;
@@ -47,7 +48,8 @@ function PublisherField(_ref) {
       enabled: isSearchEnabled
     })),
     data = _useQuery.data,
-    isLoading = _useQuery.isLoading;
+    isLoading = _useQuery.isLoading,
+    error = _useQuery.error;
   var handleSearchDebounced = useRef(debounce(function (text) {
     return setSearchText(text);
   }, 300)).current;
@@ -66,7 +68,7 @@ function PublisherField(_ref) {
     onChange(newValue);
   };
   var isValidNewOption = function isValidNewOption(inputValue, newValue, options) {
-    if (options.find(function (option) {
+    if (error || options.find(function (option) {
       return option.label.localeCompare(inputValue, undefined, {
         sensitivity: 'accent'
       }) === 0;
@@ -90,6 +92,9 @@ function PublisherField(_ref) {
       return formatMessage(messages.enterMoreChars, {
         count: remaining
       });
+    }
+    if (error) {
+      return formatMessage(isRateLimitError(error) ? messages.searchRateLimited : messages.searchFailed);
     }
     return formatMessage(messages.searching);
   };

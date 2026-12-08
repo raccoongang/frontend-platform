@@ -8,6 +8,7 @@ import PropTypes from 'prop-types';
 import { components } from 'react-select';
 import CreatableSelect from 'react-select/creatable';
 
+import { isRateLimitError } from './data/api';
 import { getPublishersOptions } from './data/queries';
 import messages from './PublisherField.messages';
 
@@ -28,7 +29,7 @@ function PublisherField({
 
   const isSearchEnabled = searchText.length >= MIN_INPUT_LENGTH;
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, error } = useQuery({
     ...getPublishersOptions(searchText),
     enabled: isSearchEnabled,
   });
@@ -57,7 +58,8 @@ function PublisherField({
 
   const isValidNewOption = (inputValue, newValue, options) => {
     if (
-      options.find(
+      error
+      || options.find(
         (option) => option.label.localeCompare(inputValue, undefined, {
           sensitivity: 'accent',
         }) === 0,
@@ -82,6 +84,9 @@ function PublisherField({
     if (inputValue.length < MIN_INPUT_LENGTH) {
       const remaining = MIN_INPUT_LENGTH - inputValue.length;
       return formatMessage(messages.enterMoreChars, { count: remaining });
+    }
+    if (error) {
+      return formatMessage(isRateLimitError(error) ? messages.searchRateLimited : messages.searchFailed);
     }
     return formatMessage(messages.searching);
   };
