@@ -8,7 +8,7 @@ var BASE_REQUEST_HEADERS = {
 var HTTP_TOO_MANY_REQUESTS = 429;
 var ENDPOINTS = {
   getPublishers: function getPublishers(query) {
-    return buildLmsUrl("/api/hryfuvannia/v1/publisher-search/?query=".concat(query));
+    return buildLmsUrl("/api/hryfuvannia/v1/publisher-search/?query=".concat(encodeURIComponent(query)));
   }
 };
 export var getPublishers = function getPublishers(query) {

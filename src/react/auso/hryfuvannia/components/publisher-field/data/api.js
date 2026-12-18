@@ -6,7 +6,7 @@ const BASE_REQUEST_HEADERS = { headers: { Accept: 'application/json' } };
 const HTTP_TOO_MANY_REQUESTS = 429;
 
 const ENDPOINTS = {
-  getPublishers: (query) => buildLmsUrl(`/api/hryfuvannia/v1/publisher-search/?query=${query}`),
+  getPublishers: (query) => buildLmsUrl(`/api/hryfuvannia/v1/publisher-search/?query=${encodeURIComponent(query)}`),
 };
 
 export const getPublishers = (query) => {

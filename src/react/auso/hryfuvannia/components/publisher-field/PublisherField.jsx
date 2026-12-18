@@ -35,7 +35,7 @@ function PublisherField({
   });
 
   const handleSearchDebounced = useRef(
-    debounce((text) => setSearchText(text), 300),
+    debounce((text) => setSearchText(text.trim()), 300),
   ).current;
 
   const handleInputChange = (inputText) => {
@@ -67,7 +67,7 @@ function PublisherField({
     ) {
       return false;
     }
-    return inputValue.length >= MIN_INPUT_LENGTH;
+    return inputValue.trim().length >= MIN_INPUT_LENGTH;
   };
 
   const formatCreateLabel = (inputValue) => inputValue;
@@ -81,8 +81,9 @@ function PublisherField({
   ));
 
   const getLoadingOrPromptMessage = ({ inputValue }) => {
-    if (inputValue.length < MIN_INPUT_LENGTH) {
-      const remaining = MIN_INPUT_LENGTH - inputValue.length;
+    const searchValue = inputValue.trim();
+    if (searchValue.length < MIN_INPUT_LENGTH) {
+      const remaining = MIN_INPUT_LENGTH - searchValue.length;
       return formatMessage(messages.enterMoreChars, { count: remaining });
     }
     if (error) {
