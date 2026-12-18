@@ -51,7 +51,7 @@ function PublisherField(_ref) {
     isLoading = _useQuery.isLoading,
     error = _useQuery.error;
   var handleSearchDebounced = useRef(debounce(function (text) {
-    return setSearchText(text);
+    return setSearchText(text.trim());
   }, 300)).current;
   var handleInputChange = function handleInputChange(inputText) {
     handleSearchDebounced(inputText);
@@ -75,7 +75,7 @@ function PublisherField(_ref) {
     })) {
       return false;
     }
-    return inputValue.length >= MIN_INPUT_LENGTH;
+    return inputValue.trim().length >= MIN_INPUT_LENGTH;
   };
   var formatCreateLabel = function formatCreateLabel(inputValue) {
     return inputValue;
@@ -87,8 +87,9 @@ function PublisherField(_ref) {
   };
   var getLoadingOrPromptMessage = function getLoadingOrPromptMessage(_ref3) {
     var inputValue = _ref3.inputValue;
-    if (inputValue.length < MIN_INPUT_LENGTH) {
-      var remaining = MIN_INPUT_LENGTH - inputValue.length;
+    var searchValue = inputValue.trim();
+    if (searchValue.length < MIN_INPUT_LENGTH) {
+      var remaining = MIN_INPUT_LENGTH - searchValue.length;
       return formatMessage(messages.enterMoreChars, {
         count: remaining
       });
