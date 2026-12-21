@@ -1,4 +1,6 @@
-import React, { memo, useCallback, useState } from 'react';
+import React, {
+  memo, useCallback, useRef, useState,
+} from 'react';
 
 import { useIntl } from '@edx/frontend-platform/i18n';
 import { Form } from '@openedx/paragon';
@@ -6,7 +8,7 @@ import PropTypes from 'prop-types';
 
 import messages from './PhoneNumberField.messages';
 
-export const UA_PHONE_MASK = '+38\\0 (00) 000-00-00';
+export const UA_PHONE_MASK = '{+38\\0} (00) 000-00-00';
 
 function PhoneNumberField({
   value,
@@ -18,6 +20,7 @@ function PhoneNumberField({
 }) {
   const { formatMessage } = useIntl();
   const [unmasked, setUnmasked] = useState(null);
+  const maskInputRef = useRef(null);
 
   const handleMaskValue = useCallback((maskValue) => {
     setUnmasked(maskValue);
@@ -25,6 +28,12 @@ function PhoneNumberField({
   }, [onChange]);
 
   const handleOnBlur = () => {
+    if (!maskInputRef.current.maskRef.masked.isComplete) {
+      setUnmasked('');
+      onChange('');
+      onBlur('');
+      return;
+    }
     onBlur(unmasked);
   };
 
@@ -32,6 +41,7 @@ function PhoneNumberField({
     <Form.Group isInvalid={!!fieldErrors.phone_number}>
       <Form.Label>{formatMessage(messages.labelPhoneNumber)}</Form.Label>
       <Form.Control
+        ref={maskInputRef}
         name="phone_number"
         value={value}
         aria-invalid={!!fieldErrors.phone_number}
